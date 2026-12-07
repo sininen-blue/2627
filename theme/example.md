@@ -1,95 +1,86 @@
 ---
 theme: ./
-layout: cover
-background: https://images.unsplash.com/photo-1530819568329-97653eafbbfa?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=2092&q=80
+title: CITEC-FSUU Slidev Theme Showcase
 themeConfig:
-  primary: '#4d7534'
+  courseCode: CS 370
+  faculty: NAME OF FACULTY
+  facultyRole: CITEC FACULTY
 ---
 
-# Presentation title
+# Computer Organization and Architecture
 
-Presentation subtitle
-
----
-
-# Slide Title
-
-Slide Subtitle
-
-* Slide bullet text
-  * Slide bullet text
-  * Slide bullet text
-* Slide bullet text
-* Slide bullet text
-
----
-layout: image-right
-image: https://source.unsplash.com/collection/94734566/1920x1080
----
-
-# Slide Title
-
-Colons can be used to align columns.
-
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
+Understanding hardware from digital logic to microarchitecture
 
 ---
 layout: section
 ---
 
-# Section Title
+# Title of Lesson
+
+Introduction to Digital Logic & Microarchitecture
 
 ---
-layout: statement
+layout: subsection
+subsection: SUBSECTION TITLE
 ---
 
-# Statement
+# Title
+
+::right::
+
+- **Modular Slidev Layouts** — Replicates the official CITEC-FSUU template while supporting Markdown, LaTeX, and code blocks.
+- **Backwards Compatible** — Works seamlessly with existing lecture decks (`default`, `center`, `two-cols`, `two-cols-header`) without altering slide content.
+- **Light & Dark Ready** — Supports the crisp light CITEC canvas as well as `slidev export --dark`.
 
 ---
-layout: fact
+layout: two-cols-header
 ---
 
-# 100%
-Fact information
+## Two-Column Header Layout
 
----
-layout: quote
----
+::left::
 
-# "Notable quote"
-Attribution
+### Key Concepts
 
----
-layout: image-left
-image: https://source.unsplash.com/collection/94734566/1920x1080
----
+1. Fetch instructions from memory
+2. Decode opcode and operands
+3. Execute in the `ALU`
 
-# Code
+> Every operation performed by software can be built directly into hardware.
 
-```ts {all|2|1-6|all}
-interface User {
-  id: number
-  firstName: string
-  lastName: string
-  role: string
-}
+::right::
 
-function updateUser(id: number, update: Partial<User>) {
-  const user = getUser(id)
-  const newUser = { ...user, ...update }
-  saveUser(id, newUser)
-}
+| Component | Latency |
+| --- | --- |
+| Register | `0.25 ns` |
+| L1 Cache | `~1 ns` |
+| Main Memory | `~80 ns` |
+
+```python
+def cycles_lost(mem_ns=80, clk_ns=0.25):
+    return int(mem_ns / clk_ns)
 ```
 
 ---
-layout: center
-class: "text-center"
+
+## References
+
+(Provide your sources in APA 7th Edition format, both physical and electronic)
+
+- Tanenbaum, A. S., & Austin, T. (2013). *Structured computer organization* (6th ed.). Pearson.
+- Father Saturnino Urios University — College of Information Technology, Entertainment, and Computing.
+
 ---
 
-# Learn More
+```ts {all|1-5|7-11}
+// Blank branded canvas (no top heading -> full vertical space like PDF Page 5)
+interface CourseSlide {
+  code: string
+  title: string
+  college: 'CITEC'
+}
 
-[Documentations](https://sli.dev) / [GitHub Repo](https://github.com/slidevjs/slidev)
+export function formatCourse(slide: CourseSlide): string {
+  return `${slide.code}: ${slide.title} (${slide.college})`
+}
+```

@@ -1,32 +1,26 @@
 {
-  "name": "@slidev/theme-seriph",
-  "version": "0.25.0",
-  "description": "Seriph theme for Slidev",
-  "author": "antfu <anthonyfu117@hotmail.com>",
+  "name": "slidev-theme-citec-fsuu",
+  "version": "1.0.0",
+  "description": "CITEC-FSUU official presentation theme for Slidev (Father Saturnino Urios University - College of Information Technology, Entertainment, and Computing)",
   "license": "MIT",
-  "funding": "https://github.com/sponsors/antfu",
-  "homepage": "https://sli.dev",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/slidevjs/themes"
-  },
-  "bugs": "https://github.com/slidevjs/themes/issues",
   "keywords": [
     "slidev-theme",
-    "slidev"
+    "slidev",
+    "citec",
+    "fsuu"
   ],
   "engines": {
-    "node": ">=14.0.0",
+    "node": ">=18.0.0",
     "slidev": ">=v0.47.0"
   },
   "slidev": {
+    "colorSchema": "both",
     "defaults": {
       "fonts": {
-        "mono": "PT Mono",
-        "sans": "PT Serif",
+        "sans": "Poppins, Montserrat",
         "serif": "PT Serif",
-        "italic": true,
-        "weights": "400, 700"
+        "mono": "Fira Code",
+        "weights": "400,500,600,700,800"
       }
     }
   },

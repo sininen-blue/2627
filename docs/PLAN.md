@@ -1,147 +1,97 @@
-# Plan: Multi-type support for quiz_inputter.js
+# Plan: CITEC-FSUU Slidev Theme (`./theme`)
 
 ## Goal
 
-`scripts/quiz_inputter.js` currently only fills NeoLMS "Multiple choice (one
-answer)" question forms (`#question_description` + `#text_1`..`#text_4`) and
-blindly clicks "Save and add another of the same type" for every item in the
-queue. `quizes/cs370/finals/format.md` describes a new Markdown block format
-that should drive **five** question types:
+Build a complete local Slidev theme in `./theme` faithfully replicating the
+visual design of `references/Template [CITEC-FSUU].pdf` (College of Information
+Technology, Entertainment, and Computing — Father Saturnino Urios University)
+while remaining 100% backwards-compatible with all existing lecture decks in
+`classes/**` (`comp102`, `cs370`, `gd373`) and `slides.md` so no existing
+slides break, overflow, or lose readability when rendered or exported.
 
-- (default/untyped) — Multiple choice, one answer
-- `type: many` — Multiple choice, many answers (per-choice +/-% weight, `*`
-  marks correct, `-` marks incorrect)
-- `type: blank` — Fill in the blanks (`BLANK` placeholders in the question,
-  one answer line per blank)
-- `type: freeform` — Free-text response, optional `points:` override
-- `type: tf` — True/False, single answer line (`true`/`false`)
+## Design Analysis (from `references/Template [CITEC-FSUU].pdf`)
 
-Success = pasting a mixed-type Markdown batch into the panel fills out the
-correct form fields for each question's type (including marking correct
-answers), and — since each type lives on a different NeoLMS page
-(`.../new_question/<id>?...&type=TYPE`) — the script either navigates to the
-right type's page before filling it in, or clearly tells the user when a
-manual "change type" step is required, instead of silently misfilling a form
-built for a different type.
+- **Palette**
+  - Purple bar / logo badge: `#7030A0`
+  - Header CITEC magenta: `#A73593` (accent line `#BD5AA1`)
+  - Gold / yellow header band & avatar ring: `#FFC000`
+  - Bright yellow tech line / slashes: `#F3E831`
+  - Deep navy / purple polygons: `#31296F`, `#401F71`, `#1E1335`
+  - Slate-blue geometric accents: `#5A6C99`
+  - Typography: `#1E1335` / `#051D64` / `#1C3751` headings, `#1B1F2A` body,
+    `#CC66FF` / `#E5B3FF` footer label
+- **Fonts**: `Montserrat` (headings / UI), `Poppins` (body), `Fira Code` (mono)
+- **Assets**: Official FSUU seal (`fsuu-logo.png`) and CITEC seal
+  (`citec-logo.png`) extracted with full alpha masks from the PDF.
+- **5 PDF Template Archetypes → Slidev Layouts**
+  1. **Page 1 — Course Cover (`cover`, `intro`)**: Top purple strip + right
+     purple badge with CITEC & FSUU logos, institutional header text, main
+     course code/title area, 13-pill decorative bar, optional circular faculty
+     photo + faculty name/role on the right (configurable via headmatter
+     `themeConfig` or per-slide frontmatter, graceful when omitted).
+  2. **Page 2 — Lesson / Section Divider (`section`, `center` divider mode,
+     `statement`, `fact`, `end`)**: Top-left navy/yellow/slate/magenta tech
+     geometry, bottom-right dual triangles with yellow stripes, diagonal subtle
+     accent backdrop on right, and standard CITEC-FSUU purple footer. Note:
+     existing decks use `layout: center` both for 1–2 line section dividers and
+     for longer centered callout slides (up to 6–8 lines), so `center.vue` must
+     accommodate full-width centered content cleanly without overlapping right
+     decorations.
+  3. **Page 3 — Subsection + Content (`subsection`, `two-cols`,
+     `two-cols-header`)**: Top gold `#FFC000` title banner (when slide starts
+     with a heading, or styled seamlessly), dark `#1E1335` rounded pill option
+     for subsection titles, two-column content area, and standard CITEC-FSUU
+     corner-stripes + purple footer.
+  4. **Page 4 — Standard Titled Content (`default`, `quote`)**: Top gold
+     `#FFC000` title banner + clean spacious content area + CITEC-FSUU footer.
+  5. **Page 5 — Blank Branded Canvas (`blank` / `default` without heading)**:
+     Subtle paper/grain light canvas + CITEC-FSUU corner-stripes + purple
+     footer, maximizing space for tall code/diagram slides.
 
-## Approach
+## Backwards-Compatibility Safeguards
 
-1. **Parser rewrite** — replace `parseInput` with a block parser that:
-   - Splits on `---` the same way.
-   - Reads optional leading `key: value` metadata lines (`type`, `points`)
-     until a blank line, defaulting `type` to `mc` (one-answer) when absent.
-   - Strips trailing `# comment` annotations from any line.
-   - Parses the remaining body as question text + answer lines, treating
-     leading markers per type: `-` plain option, `*` correct option (many),
-     comma-separated blank answers, single tf line, freeform has no options.
-   - Emits a structured object `{ type, points, question, options }` instead
-     of a positional array.
-2. **Per-type fillers** — add one filler function per NeoLMS question type
-   that knows the real field names (confirmed from the saved HTML samples in
-   `quizes/cs370/finals/*.html`, plus whatever is confirmed for MC
-   one-answer/many-answer — see open questions):
-   - `fillMultipleChoiceOne`
-   - `fillMultipleChoiceMany`
-   - `fillBlank`
-   - `fillFreeform`
-   - `fillTrueFalse`
-3. **Type-aware navigation** — detect the current page's type from
-   `location.search` (`type=...`). If the next queued item's type doesn't
-   match, stop auto-clicking "same type" and instead navigate
-   (`location.href`) to the new-question URL for the correct type before
-   resuming the queue (state survives via `sessionStorage`, same pattern used
-   today for resuming after a submit).
-4. **Submit button logic** — only use "Save and add another of the same
-   type" when the *next* queued item is the same type as the current page;
-   otherwise use plain "Save and add another" (or navigate) so the type
-   switch works.
-5. **UI / logging** — surface the parsed type per item in the log line, and
-   surface parse errors (e.g. unknown `type:`, missing blank answer, tf
-   answer not true/false) clearly rather than silently skipping.
+1. **Existing `classes/*/styles/index.css` overrides**: Every class folder sets
+   `strong { color: var(--secondary); }` (`#D1AE4D`) and
+   `em { color: var(--primary); }` (`#7A97EB`), originally tuned for a dark
+   background. On the light CITEC theme, light yellow `#D1AE4D` and pastel blue
+   `#7A97EB` would have low contrast on white unless handled carefully, OR dark
+   mode (`export --dark` in `package.json`) might be triggered!
+   - Check `package.json`: `"export": "slidev export --dark ..."`.
+   - Supporting **both** light mode (authentic white/light CITEC PDF look) and
+     dark mode (`html.dark`, tuned deep-navy/purple CITEC palette `#131022` so
+     `slidev export --dark` AND `--primary`/`--secondary` in `classes/*/styles`
+     look crisp and readable!) ensures neither `pnpm dev` nor `pnpm export`
+     breaks! Even better: in light mode, ensure `strong` / `em` / `code` /
+     `blockquote` have strong readable contrast while respecting class CSS.
+2. **Vertical space & dense slides**: Existing decks have slides with 20–46
+   lines (e.g., `magic-move` stacks, tables, `two-cols-header` + images).
+   - Keep header band compact (~`3.1rem`) and footer bar compact (~`2rem`),
+     keep decorations `pointer-events: none` behind content (`z-0` vs `z-10`),
+     and size typography/margins carefully so 761 existing slides fit without
+     clipping.
+3. **Cover slide auto-compatibility**: Existing Slide 1 in every deck is plain
+   `# Lesson Title` (with optional subtitle line) and no explicit `layout:`.
+   Slidev automatically assigns `layout: cover` to Slide 1! `cover.vue` must
+   look great with just `# Title` + optional subtitle AND support optional
+   `courseCode`, `faculty`, `facultyRole`, `facultyPhoto` props/`themeConfig`.
+4. **Clean up broken Seriph leftovers**: Remove hardcoded debug strings
+   (`intro`, `section`, `fact`, `quiote`, `logo 1`, `Photo of faculty`) left in
+   `./theme/layouts/*.vue`.
 
 ## Milestones
 
-- [ ] Confirm the exact DOM/field names for MC one-answer and MC many-answer
-      "new question" forms (see open questions).
-- [ ] New parser producing structured per-type question objects, with unit
-      coverage for every example block in `format.md`.
-- [ ] Per-type field fillers implemented and wired into `processNext`.
-- [ ] Type-switch/navigation flow working across page loads.
-- [ ] Manual end-to-end test against a real NeoLMS quiz bank (one block of
-      each type).
-
-## Settled design (post-grilling)
-
-All open questions below were resolved through a grilling session, cross-
-checked against saved HTML (`quizes/cs370/finals/{true_false,blank,freeform,
-mult_choice,mutl_correct}_question.html` and `url_list.md`). This is the
-locked-in design:
-
-### Markdown format / parsing
-
-- Blocks split on `---`. Optional leading `key: value` metadata lines
-  (`type`, `points`) must be followed by a **blank line** before the question
-  body — required, not heuristically detected. `type` defaults to `mc` when
-  metadata is absent. `points` defaults to `1` (form default) and is valid on
-  any type, not just `freeform`.
-- `#` comments shown in `format.md` are authoring guidance only, not part of
-  the real format — the parser does **no** comment stripping.
-- `*` vs `-` marks correct/incorrect for **both** MC types (no implicit
-  "first bullet is correct" — existing old quiz files using plain `-` will
-  need a pass adding `*` if reused through the new script).
-- A **pre-parser** validates the entire pasted batch before anything is
-  queued: unknown `type:`, wrong `*` count (`mc` needs exactly one, `many`
-  needs at least one), `blank` answer-line count must match `BLANK`
-  occurrences in the question text, `tf` answer must be `true`/`false`, more
-  than 12 options for `mc`/`many`. Any error aborts the whole batch (nothing
-  queued) with the full list of errors logged; nothing is queued partially.
-
-### Per-type field fillers (confirmed field names)
-
-- `mc` (default, `MultipleChoiceOneAnswer`) — `question_description`,
-  `question_points`, `text[1..n]`, set `#question_correct_<i>` radio
-  (`name="question[correct]"`) to the index of the `*` option. Leave
-  `question_ordering` (default Randomize) and Feedback (default No)
-  untouched. Up to 12 choices.
-- `many` (`MultipleChoiceManyAnswers`) — same description/points/`text[i]`,
-  check `#correct_<i>` (`name="correct[i]"`) for every `*` option. Leave
-  `percent[i]` blank (site auto-weights equally) and ordering/feedback
-  untouched. Up to 12 choices.
-- `blank` (`FillInTheBlanks`) — `question_description` (containing `BLANK`
-  placeholders), `question_points`, `blank_1..N` filled in order from
-  comma-separated answer lines (one line per blank). Leave `order_matters`
-  (default Yes) and `case_sensitive` (default No) untouched.
-- `freeform` (`Freeform`) — `question_description`, `question_points` only;
-  no answer lines parsed.
-- `tf` (`TrueOrFalse`) — `question_description`, `question_points`, set
-  `#question_true_or_false_true`/`_false` radio. Leave correction box and
-  feedback at defaults.
-
-### Navigation / type-switching
-
-- Same type back-to-back → `commit_and_another_same` (fast path, lands
-  directly on a fresh same-type `new_question` page).
-- Different type next → generic `commit_and_another` → lands on the
-  question-bank listing page → `MutationObserver` waits (≤10s timeout, else
-  log error and halt the batch) for the "Add questions" modal to render →
-  click the `<a>` whose `href` contains the target `type=` → lands on the
-  correct `new_question` page → script re-inits (already matches
-  `new_question/*`) and resumes the queue from `sessionStorage`.
-  (Direct URL construction by swapping `type=` on the current URL does
-  **not** work — confirmed via `url_list.md` that the generic "add another"
-  redirect target is the bank listing page, not a `new_question` page, so
-  there's no URL to patch at that point.)
-- End-of-queue behavior is unchanged from the current script (still
-  finishes via the "add another" path, leaving a fresh blank form).
-- Before starting a batch, compare the first queued item's `type` against
-  the current page's `type=` query param. Mismatch → abort immediately with
-  no fields touched, log tells the user which "Add <Type>" page to navigate
-  to manually, then press Start again (no automated recovery for the very
-  first item).
-
-### Other
-
-- `neolms-script-guide.md` rule says "Start/Stop buttons only — never
-  auto-submit site forms", but the existing script already auto-submits via
-  `submit_new_question`. Keeping current auto-submit behavior for
-  consistency with the existing script.
+1. Extract crisp transparent PNG logos into `theme/assets/` and create reusable
+   decorative/chrome Vue components (`CitecFooter.vue`, `CitecCoverHeader.vue`,
+   `CitecSectionDecor.vue`).
+2. Update `theme/package.json`, `theme/styles/layouts.css`, and
+   `theme/styles/prism.css` with CITEC-FSUU typography, variables, light + dark
+   palettes, and compact Gold Header Band styling.
+3. Implement all layouts (`cover`, `intro`, `default`, `center`, `section`,
+   `two-cols`, `two-cols-header`, `subsection`, `fact`, `quote`, `statement`,
+   `image-left`, `image-right`, `end`).
+4. Update `theme/example.md` & `theme/README.md` to showcase and document all
+   CITEC-FSUU layouts and `themeConfig` options.
+5. Render & visually inspect slides with Playwright/Slidev export across
+   `theme/example.md`, `classes/comp102/06_variables.md`,
+   `classes/cs370/01_introduction.md`, `classes/cs370/18_stacks.md`, and
+   `slides.md` (in both light and `--dark` modes) to verify zero breakage.

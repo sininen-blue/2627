@@ -8,47 +8,47 @@
 }
 
 html:not(.dark) {
-  --prism-foreground: #393a34;
-  --prism-comment: #a0ada0;
-  --prism-string: #b56959;
-  --prism-literal: #2f8a89;
-  --prism-number: #296aa3;
-  --prism-keyword: #1c6b48;
-  --prism-function: #6c7834;
-  --prism-boolean: #1c6b48;
-  --prism-constant: #a65e2b;
-  --prism-deleted: #a14f55;
-  --prism-class: #2993a3;
-  --prism-builtin: #ab5959;
-  --prism-property: #b58451;
-  --prism-namespace: #b05a78;
-  --prism-punctuation: #8e8f8b;
-  --prism-decorator: #bd8f8f;
-  --prism-regex: #ab5e3f;
-  --prism-json-property: #698c96;
+  --prism-foreground: #241f31;
+  --prism-comment: #7c7693;
+  --prism-string: #9d174d;
+  --prism-literal: #0f766e;
+  --prism-number: #1d4ed8;
+  --prism-keyword: #7030a0;
+  --prism-function: #0369a1;
+  --prism-boolean: #7030a0;
+  --prism-constant: #b45309;
+  --prism-deleted: #b91c1c;
+  --prism-class: #0e7490;
+  --prism-builtin: #9a3412;
+  --prism-property: #6d28d9;
+  --prism-namespace: #a21caf;
+  --prism-punctuation: #575366;
+  --prism-decorator: #9333ea;
+  --prism-regex: #c2410c;
+  --prism-json-property: #0369a1;
 }
 
 html.dark {
-  --prism-foreground: #d4cfbf;
-  --prism-comment: #758575;
-  --prism-string: #d48372;
-  --prism-literal: #429988;
-  --prism-keyword: #4d9375;
-  --prism-boolean: #1c6b48;
-  --prism-number: #6394bf;
-  --prism-variable: #c2b36e;
-  --prism-function: #a1b567;
-  --prism-deleted: #a14f55;
-  --prism-class: #54b1bf;
-  --prism-builtin: #e0a569;
-  --prism-property: #dd8e6e;
-  --prism-namespace: #db889a;
-  --prism-punctuation: #858585;
-  --prism-decorator: #bd8f8f;
-  --prism-regex: #ab5e3f;
-  --prism-json-property: #6b8b9e;
-  --prism-line-number: #888888;
-  --prism-line-number-gutter: #eeeeee;
-  --prism-line-highlight-background: #444444;
-  --prism-selection-background: #444444;
+  --prism-foreground: #e6e1f4;
+  --prism-comment: #867ea3;
+  --prism-string: #f472b6;
+  --prism-literal: #5eead4;
+  --prism-keyword: #c084fc;
+  --prism-boolean: #c084fc;
+  --prism-number: #93c5fd;
+  --prism-variable: #fde047;
+  --prism-function: #7dd3fc;
+  --prism-deleted: #f87171;
+  --prism-class: #67e8f9;
+  --prism-builtin: #fdba74;
+  --prism-property: #d8b4fe;
+  --prism-namespace: #f0abfc;
+  --prism-punctuation: #9ca3af;
+  --prism-decorator: #c084fc;
+  --prism-regex: #fb923c;
+  --prism-json-property: #7dd3fc;
+  --prism-line-number: #7c7693;
+  --prism-line-number-gutter: #e6e1f4;
+  --prism-line-highlight-background: rgba(192, 132, 252, 0.16);
+  --prism-selection-background: rgba(192, 132, 252, 0.25);
 }

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1335"/>
+      <stop offset="50%" stop-color="#31296f"/>
+      <stop offset="100%" stop-color="#7030a0"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#291d47"/>
+      <stop offset="100%" stop-color="#18112c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="900" fill="url(#bg2)"/>
+
+  <!-- Subtle decorative circles -->
+  <circle cx="700" cy="140" r="180" fill="rgba(255,192,0,0.08)"/>
+  <circle cx="100" cy="780" r="210" fill="rgba(189,90,161,0.12)"/>
+
+  <!-- Header label -->
+  <rect x="80" y="65" width="640" height="54" rx="27" fill="#ffc000"/>
+  <text x="400" y="99" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="20" fill="#1e1335">CORE DATA STRUCTURES AT A GLANCE</text>
+
+  <!-- Card 1: List / Array -->
+  <g transform="translate(80, 155)">
+    <rect width="640" height="150" rx="16" fill="url(#box)" stroke="#ffc000" stroke-width="2.5"/>
+    <text x="30" y="42" font-family="Montserrat, sans-serif" font-weight="800" font-size="20" fill="#ffc000">1. ORDERED SEQUENCE (list / tuple)</text>
+    <text x="30" y="70" font-family="Poppins, sans-serif" font-size="15" fill="#cbd5e1">Fast O(1) indexed access; ideal for ordered collections</text>
+    <!-- Indexed boxes -->
+    <g transform="translate(30, 88)">
+      <rect x="0" y="0" width="110" height="44" rx="8" fill="#31296f" stroke="#7a97eb" stroke-width="2"/>
+      <text x="55" y="28" text-anchor="middle" font-family="monospace" font-size="16" fill="#ffffff">[0] "CS"</text>
+      <rect x="125" y="0" width="110" height="44" rx="8" fill="#31296f" stroke="#7a97eb" stroke-width="2"/>
+      <text x="180" y="28" text-anchor="middle" font-family="monospace" font-size="16" fill="#ffffff">[1] "IT"</text>
+      <rect x="250" y="0" width="110" height="44" rx="8" fill="#31296f" stroke="#7a97eb" stroke-width="2"/>
+      <text x="305" y="28" text-anchor="middle" font-family="monospace" font-size="16" fill="#ffffff">[2] "EMC"</text>
+      <rect x="375" y="0" width="110" height="44" rx="8" fill="#a73593" stroke="#ffc000" stroke-width="2"/>
+      <text x="430" y="28" text-anchor="middle" font-family="monospace" font-size="16" fill="#ffffff">[3] "BLIS"</text>
+    </g>
+  </g>
+
+  <!-- Card 2: Dictionary / Hash Map -->
+  <g transform="translate(80, 340)">
+    <rect width="640" height="185" rx="16" fill="url(#box)" stroke="#bd5aa1" stroke-width="2.5"/>
+    <text x="30" y="42" font-family="Montserrat, sans-serif" font-weight="800" font-size="20" fill="#eabfff">2. KEY-VALUE MAPPING (dict)</text>
+    <text x="30" y="70" font-family="Poppins, sans-serif" font-size="15" fill="#cbd5e1">Average O(1) lookup by unique immutable key</text>
+
+    <g transform="translate(30, 90)">
+      <rect x="0" y="0" width="210" height="36" rx="8" fill="#401f71" stroke="#eabfff" stroke-width="1.5"/>
+      <text x="105" y="24" text-anchor="middle" font-family="monospace" font-size="15" fill="#ffc000">"course": "COMP 103"</text>
+
+      <rect x="0" y="44" width="210" height="36" rx="8" fill="#401f71" stroke="#eabfff" stroke-width="1.5"/>
+      <text x="105" y="68" text-anchor="middle" font-family="monospace" font-size="15" fill="#ffc000">"units": 3</text>
+
+      <path d="M 225 18 L 295 18" stroke="#ffc000" stroke-width="3"/>
+      <path d="M 225 62 L 295 62" stroke="#ffc000" stroke-width="3"/>
+
+      <rect x="305" y="4" width="275" height="74" rx="10" fill="#1e1335" stroke="#ffc000" stroke-width="2"/>
+      <text x="442" y="35" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="15" fill="#ffffff">HASH TABLE BUCKETS</text>
+      <text x="442" y="60" text-anchor="middle" font-family="monospace" font-size="14" fill="#7dd3fc">hash(key) -&gt; slot_index</text>
+    </g>
+  </g>
+
+  <!-- Card 3: Set & Object Graph -->
+  <g transform="translate(80, 560)">
+    <rect width="640" height="250" rx="16" fill="url(#box)" stroke="#7a97eb" stroke-width="2.5"/>
+    <text x="30" y="42" font-family="Montserrat, sans-serif" font-weight="800" font-size="20" fill="#7dd3fc">3. OBJECTS &amp; CUSTOM CLASSES</text>
+    <text x="30" y="70" font-family="Poppins, sans-serif" font-size="15" fill="#cbd5e1">Encapsulate state (attributes) and behavior (methods)</text>
+
+    <g transform="translate(35, 92)">
+      <rect width="265" height="130" rx="12" fill="#1e1335" stroke="#7a97eb" stroke-width="2"/>
+      <rect width="265" height="34" rx="12" fill="#31296f"/>
+      <text x="132" y="23" text-anchor="middle" font-family="monospace" font-weight="700" font-size="16" fill="#ffc000">BankAccount</text>
+      <text x="18" y="60" font-family="monospace" font-size="14" fill="#e2e8f0">+ owner: str</text>
+      <text x="18" y="82" font-family="monospace" font-size="14" fill="#e2e8f0">- _balance: float</text>
+      <text x="18" y="108" font-family="monospace" font-size="14" fill="#7dd3fc">+ deposit(amount)</text>
+    </g>
+
+    <g transform="translate(335, 92)">
+      <rect width="265" height="130" rx="12" fill="#1e1335" stroke="#ffc000" stroke-width="2"/>
+      <rect width="265" height="34" rx="12" fill="#a73593"/>
+      <text x="132" y="23" text-anchor="middle" font-family="monospace" font-weight="700" font-size="16" fill="#ffffff">SavingsAccount</text>
+      <text x="18" y="60" font-family="monospace" font-size="14" fill="#eabfff">extends BankAccount</text>
+      <text x="18" y="84" font-family="monospace" font-size="14" fill="#e2e8f0">+ interest_rate: float</text>
+      <text x="18" y="108" font-family="monospace" font-size="14" fill="#ffc000">+ apply_interest()</text>
+    </g>
+  </g>
+</svg>

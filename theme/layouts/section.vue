@@ -1,8 +1,14 @@
+<script setup lang="ts">
+import CitecFooter from '../components/CitecFooter.vue'
+import CitecSectionDecor from '../components/CitecSectionDecor.vue'
+</script>
+
 <template>
-  <div class="slidev-layout section w-full h-full grid">
-    <div class="my-auto text-center">
-      section
+  <div class="slidev-layout section w-full h-full">
+    <CitecSectionDecor :show-diagonal-panel="true" />
+    <div class="citec-section-content my-auto">
       <slot />
     </div>
+    <CitecFooter variant="compact" />
   </div>
 </template>

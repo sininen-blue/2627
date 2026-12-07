@@ -1,78 +1,824 @@
+/* ==========================================================================
+   CITEC-FSUU Slidev Theme — Layout & Brand Styles
+   Based on official Template [CITEC-FSUU].pdf
+   Supports both Light (exact PDF canvas) and Dark (export --dark compatible)
+   ========================================================================== */
+
 :root {
-  --slidev-theme-primary: #5d8392;
+  /* Core CITEC-FSUU Brand Palette (exact PDF values) */
+  --citec-purple: #7030a0;
+  --citec-purple-deep: #401f71;
+  --citec-magenta: #a73593;
+  --citec-magenta-line: #bd5aa1;
+  --citec-gold: #ffc000;
+  --citec-yellow-line: #f3e831;
+  --citec-navy: #051d64;
+  --citec-navy-poly: #31296f;
+  --citec-dark-pill: #1e1335;
+  --citec-slate: #5a6c99;
+  --citec-teal-slate: #1c3751;
+  --citec-footer-label: #eabfff;
+
+  /* Surface & Text Tokens (Light Mode — exact PDF look) */
+  --citec-bg: #faf9fc;
+  --citec-surface-radial: radial-gradient(ellipse at 50% 45%, #f2eff7 0%, #ffffff 78%);
+  --citec-text: #141824;
+  --citec-text-muted: #4b5563;
+  --citec-heading: #1e1335;
+  --citec-banner-bg: #ffc000;
+  --citec-banner-text: #232428;
+  --citec-diagonal-start: #e3f3fd;
+  --citec-diagonal-end: #ede7f8;
+  --citec-pill-bg: #1e1335;
+  --citec-pill-text: #ffffff;
+  --citec-inline-code-bg: rgba(112, 48, 160, 0.09);
+  --citec-inline-code-fg: #581c87;
+  --citec-strong-light: #7c2d12;
+  --citec-em-light: #5b21b6;
+  --citec-border: rgba(49, 41, 111, 0.16);
+
+  /* Slidev Variables */
+  --slidev-theme-primary: #7030a0;
+  --slidev-code-background: #f3f1f8;
+  --slidev-code-foreground: #1e1b2e;
+  --slidev-code-radius: 6px;
 }
 
+html.dark {
+  /* Surface & Text Tokens (Dark Mode — compatible with `slidev export --dark`
+     and class styles `--primary` / `--secondary` accents) */
+  --citec-bg: #120f1d;
+  --citec-surface-radial: radial-gradient(ellipse at 50% 45%, #1c1630 0%, #110e1b 80%);
+  --citec-text: #eceaf4;
+  --citec-text-muted: #a8a2c0;
+  --citec-heading: #f5f3ff;
+  --citec-banner-bg: #ffc000;
+  --citec-banner-text: #1b1429;
+  --citec-diagonal-start: #1a2138;
+  --citec-diagonal-end: #24193c;
+  --citec-pill-bg: #31296f;
+  --citec-pill-text: #ffffff;
+  --citec-inline-code-bg: rgba(167, 139, 250, 0.16);
+  --citec-inline-code-fg: #ddd6fe;
+  --citec-border: rgba(168, 162, 192, 0.22);
+
+  --slidev-theme-primary: #b87ce8;
+  --slidev-code-background: #1b162b;
+  --slidev-code-foreground: #e6e1f4;
+}
+
+/* Base Slide Canvas */
 .slidev-layout {
-  padding: 0;
-  margin: 0;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--citec-bg);
+  background-image: var(--citec-surface-radial);
+  color: var(--citec-text);
+  font-family: 'Poppins', 'Montserrat', sans-serif;
+  font-size: 1.02rem;
+  line-height: 1.5;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Montserrat', 'Poppins', sans-serif;
+    font-weight: 700;
+    color: var(--citec-heading);
+    letter-spacing: -0.01em;
+  }
 
   h1 {
-    @apply text-4xl;
+    font-size: 2.15rem;
+    line-height: 1.2;
+    margin-bottom: 0.65rem;
   }
 
   h2 {
-    @apply text-3xl;
+    font-size: 1.65rem;
+    line-height: 1.25;
+    margin-bottom: 0.55rem;
   }
 
   h3 {
-    @apply text-2xl;
+    font-size: 1.3rem;
+    line-height: 1.3;
+    margin-bottom: 0.4rem;
   }
 
   h4 {
-    @apply text-xl;
+    font-size: 1.1rem;
+    line-height: 1.35;
   }
+
+  p {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+  }
+
+  ul {
+    list-style: disc;
+  }
+
+  ol {
+    list-style: decimal;
+  }
+
+  li {
+    line-height: 1.55;
+    margin-top: 0.15rem;
+    margin-bottom: 0.15rem;
+  }
+
+  /* Inline code (not inside pre) */
+  :not(pre) > code {
+    background: var(--citec-inline-code-bg);
+    color: var(--citec-inline-code-fg);
+    padding: 0.1em 0.38em;
+    border-radius: 4px;
+    font-size: 0.88em;
+    font-weight: 500;
+  }
+
+  blockquote {
+    background: var(--slidev-code-background);
+    color: var(--citec-text);
+    border-left: 4px solid var(--citec-purple);
+    padding: 0.45rem 0.85rem;
+    margin: 0.55rem 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.94rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    margin: 0.4rem 0;
+  }
+
+  th {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    background: rgba(112, 48, 160, 0.1);
+    border-bottom: 2px solid var(--citec-purple);
+    padding: 0.4rem 0.6rem;
+  }
+
+  td {
+    padding: 0.35rem 0.6rem;
+    border-bottom: 1px solid var(--citec-border);
+  }
+
+  a {
+    color: var(--slidev-theme-primary);
+    border-bottom: 1px dashed currentColor;
+  }
+
+  a:hover {
+    border-bottom-style: solid;
+  }
+}
+
+/* Ensure high-contrast bold/italic in Light Mode even when class decks set
+   dark-mode pastel `--primary` / `--secondary` in class styles */
+html:not(.dark) .slidev-layout {
+  strong,
+  b {
+    color: #9a3412;
+    font-weight: 700;
+  }
+
+  em {
+    color: #5b21b6;
+  }
+
+  blockquote {
+    border-left-color: var(--citec-purple);
+  }
+}
+
+/* ==========================================================================
+   Shared Chrome: Footer (Pages 2–5)
+   ========================================================================== */
+
+.citec-footer {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 76px;
+  z-index: 1;
+}
+
+.citec-footer-svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 76px;
+  display: block;
+}
+
+.citec-footer-svg--compact {
+  height: 44px;
+}
+
+.citec-footer-logos {
+  position: absolute;
+  left: 24px;
+  bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.citec-footer-seal {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+}
+
+.citec-footer-text {
+  position: absolute;
+  left: 152px;
+  right: 24px;
+  bottom: 0;
+  height: 17px;
+  display: flex;
+  align-items: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--citec-footer-label);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   Page 1: Cover & Intro Layout
+   ========================================================================== */
+
+.citec-cover-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+}
+
+.citec-cover-topbar {
+  height: 14px;
+  width: 100%;
+  background: var(--citec-purple);
+}
+
+.citec-cover-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 1.15rem;
+}
+
+.citec-cover-org {
+  padding-top: 0.65rem;
+  text-align: right;
+  line-height: 1.3;
+}
+
+.citec-cover-college {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--citec-magenta);
+}
+
+html.dark .citec-cover-college {
+  color: #e879f9;
+}
+
+.citec-cover-address {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.66rem;
+  color: var(--citec-text);
+  margin-top: 0.1rem;
+}
+
+html:not(.dark) .citec-cover-address strong {
+  color: #111827;
+}
+
+.citec-cover-badge {
+  background: var(--citec-purple);
+  padding: 0.35rem 1.25rem 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom-left-radius: 2px;
+}
+
+.citec-cover-seal {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
 }
 
 .slidev-layout.cover,
 .slidev-layout.intro {
-  p {
-    margin: 0;
-    width: fit-content;
+  padding: 6.2rem 3.75rem 2.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  .citec-cover-body {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.5rem;
+    width: 100%;
+    margin-top: auto;
+    margin-bottom: auto;
   }
 
-  .header {
+  .citec-cover-main {
+    flex: 1 1 auto;
+    min-width: 0;
   }
 
-  .body {
-    margin-left: 5rem;
-    margin-right: 5rem;
-    margin-top: 13rem;
+  .citec-course-code {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 3.1rem;
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: var(--citec-heading);
+    text-shadow: 0 2px 6px rgba(30, 19, 53, 0.12);
+    margin-bottom: 0.35rem;
   }
 
-  h1 {
-    color: inherit;
+  .citec-cover-slot {
+    h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 2.75rem;
+      line-height: 1.12;
+      text-transform: uppercase;
+      color: var(--citec-heading);
+      text-shadow: 0 2px 6px rgba(30, 19, 53, 0.1);
+      margin: 0 0 0.45rem 0;
+    }
+
+    &.has-course-code h1 {
+      font-weight: 700;
+      font-size: 2.25rem;
+      color: var(--citec-teal-slate);
+    }
+
+    p {
+      font-size: 1.15rem;
+      color: var(--citec-text-muted);
+      margin: 0.25rem 0 0;
+    }
+  }
+
+  .citec-cover-pills {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.55rem;
+    margin-top: 1.5rem;
+    align-items: center;
+  }
+
+  .citec-cover-pill {
+    width: 26px;
+    height: 6.5px;
+    border-radius: 9999px;
+    flex-shrink: 0;
+  }
+
+  .citec-cover-faculty {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .citec-faculty-avatar-wrap {
+    width: 176px;
+    height: 176px;
+    border-radius: 9999px;
+    border: 5px solid var(--citec-gold);
+    overflow: hidden;
+    background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 65%, #84cc16 65%, #65a30d 100%);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    margin-bottom: 0.75rem;
+  }
+
+  .citec-faculty-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .citec-faculty-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--citec-navy);
+  }
+
+  .citec-faculty-role {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--citec-teal-slate);
+  }
+}
+
+html.dark .slidev-layout.cover,
+html.dark .slidev-layout.intro {
+  .citec-cover-slot.has-course-code h1 {
+    color: #cbd5e1;
+  }
+
+  .citec-faculty-name {
+    color: #f8fafc;
+  }
+
+  .citec-faculty-role {
+    color: #94a3b8;
+  }
+}
+
+/* When Cover has custom image background (`background: https://...`), preserve
+   crisp white readability over dimmed image */
+.slidev-layout.cover.has-custom-bg,
+.slidev-layout.intro.has-custom-bg {
+  color: #ffffff;
+
+  .citec-cover-college {
+    color: #f5d0fe;
+  }
+
+  .citec-cover-address,
+  .citec-cover-address strong {
+    color: #f3f4f6;
+  }
+
+  .citec-course-code,
+  .citec-cover-slot h1,
+  .citec-cover-slot p,
+  .citec-faculty-name,
+  .citec-faculty-role {
+    color: #ffffff;
+  }
+}
+
+/* ==========================================================================
+   Pages 3–5: Content Slides + Top Gold Header Banner
+   (`default`, `two-cols`, `two-cols-header`, `subsection`, `quote`)
+   ========================================================================== */
+
+.slidev-layout.citec-content-slide {
+  /* Leave room at top for banner ribbon & at bottom for purple footer bar */
+  padding: 0.85rem 3.25rem 2.35rem;
+  display: flex;
+  flex-direction: column;
+
+  .citec-slide-inner {
+    position: relative;
+    z-index: 2;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    width: 100%;
+  }
+
+  /* Transform the slide's top heading (H1 or H2 when first child) into the
+     CITEC-FSUU full-bleed Gold Title Ribbon (PDF Pages 3 & 4)!
+     If a slide has NO top heading (like PDF Page 5 or pure-code slides), no
+     yellow bar is rendered and full vertical space is available. */
+  .citec-body-slot > h1:first-child,
+  .citec-body-slot > h2:first-child,
+  .col-header > h1:first-child,
+  .col-header > h2:first-child {
+    margin-left: -3.25rem;
+    margin-right: -3.25rem;
+    margin-top: -0.2rem;
+    margin-bottom: 0.9rem;
+    padding: 0.42rem 3.25rem;
+    background: var(--citec-banner-bg);
+    color: var(--citec-banner-text) !important;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.55rem;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Ensure bold/italic/code inside the gold banner remain legible dark text */
+  .citec-body-slot > h1:first-child *,
+  .citec-body-slot > h2:first-child *,
+  .col-header > h1:first-child *,
+  .col-header > h2:first-child * {
+    color: var(--citec-banner-text) !important;
+  }
+}
+
+/* `two-cols` layout: if left column starts with H1/H2 and right does NOT, keep
+   it clean inside its column using a subtle gold accent underline so both
+   columns align naturally (and side-by-side comparison headings like Java vs
+   IJVM both look balanced!). */
+.slidev-layout.two-columns {
+  padding: 1.5rem 3.25rem 2.45rem;
+
+  .citec-two-cols-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+    flex: 1 1 auto;
+    align-content: start;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .col-left > h1:first-child,
+  .col-left > h2:first-child,
+  .col-right > h1:first-child,
+  .col-right > h2:first-child {
+    border-bottom: 3px solid var(--citec-gold);
+    padding-bottom: 0.25rem;
+    margin-bottom: 0.65rem;
+  }
+}
+
+/* `two-cols-header` layout */
+.slidev-layout.two-cols-header {
+  .citec-two-cols-header-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr auto;
+    column-gap: 2rem;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .col-header {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+
+  .col-left {
+    grid-area: 2 / 1 / 3 / 2;
+    min-width: 0;
+  }
+
+  .col-right {
+    grid-area: 2 / 2 / 3 / 3;
+    min-width: 0;
+  }
+
+  .col-bottom {
+    align-self: end;
+    grid-area: 3 / 1 / 4 / 3;
+  }
+}
+
+/* PDF Page 3: `subsection` layout with dark rounded pill on the left */
+.citec-subsection-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--citec-pill-bg);
+  color: var(--citec-pill-text);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0.65rem 1.75rem;
+  border-radius: 9999px;
+  width: 100%;
+  max-width: 19rem;
+  box-shadow: 0 4px 12px rgba(30, 19, 53, 0.18);
+}
+
+/* ==========================================================================
+   Page 2: Section / Center / Statement / Fact / End Layouts
+   ========================================================================== */
+
+.citec-section-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.citec-section-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.slidev-layout.section {
+  padding: 5.5rem 4rem 3.5rem;
+  display: flex;
+  align-items: center;
+
+  .citec-section-content {
+    position: relative;
+    z-index: 2;
+    max-width: 62%;
+
+    h1,
+    h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 2.85rem;
+      line-height: 1.12;
+      text-transform: uppercase;
+      color: var(--citec-navy);
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      font-size: 1.15rem;
+      color: var(--citec-text-muted);
+    }
+  }
+}
+
+html.dark .slidev-layout.section .citec-section-content {
+  h1,
+  h2 {
+    color: #f8fafc;
+  }
+}
+
+/* `center` layout: used across 70+ existing slides both as lesson dividers
+   (1–2 lines) and centered callouts/definitions (up to 8 lines).
+   Keep content readable across full width with Page 2 tech header/footer! */
+.slidev-layout.center {
+  padding: 5.2rem 4.25rem 3.25rem;
+  display: grid;
+  place-content: center;
+
+  .citec-center-content {
+    position: relative;
+    z-index: 2;
+    max-width: 50rem;
+
+    h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 2.55rem;
+      line-height: 1.16;
+      color: var(--citec-navy);
+    }
+
+    h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 2.05rem;
+      line-height: 1.22;
+      color: var(--citec-navy);
+    }
+  }
+}
+
+html.dark .slidev-layout.center .citec-center-content {
+  h1,
+  h2 {
+    color: #f8fafc;
   }
 }
 
 .slidev-layout.fact {
-  @apply text-center grid h-full;
-  h1 {
-    @apply text-8xl font-700;
+  padding: 5rem 4rem 3.25rem;
+  text-align: center;
+  display: grid;
+  place-content: center;
+
+  .citec-fact-content {
+    position: relative;
+    z-index: 2;
+
+    h1 {
+      font-size: 4.75rem;
+      font-weight: 800;
+      color: var(--citec-purple);
+      line-height: 1.05;
+    }
+
+    h1 + p {
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--citec-heading);
+    }
   }
-  h1 + p {
-    @apply font-700 text-2xl;
-  }
+}
+
+html.dark .slidev-layout.fact .citec-fact-content h1 {
+  color: var(--citec-gold);
 }
 
 .slidev-layout.statement {
-  @apply text-center grid h-full;
+  padding: 5rem 4rem 3.25rem;
+  text-align: center;
+  display: grid;
+  place-content: center;
 
-  h1 {
-    @apply text-6xl font-700;
+  .citec-statement-content {
+    position: relative;
+    z-index: 2;
+
+    h1 {
+      font-size: 3.25rem;
+      font-weight: 800;
+      color: var(--citec-navy);
+    }
   }
+}
+
+html.dark .slidev-layout.statement .citec-statement-content h1 {
+  color: #f8fafc;
 }
 
 .slidev-layout.quote {
-  @apply grid h-full;
+  .citec-quote-content {
+    position: relative;
+    z-index: 2;
+    margin: auto 0;
+    padding: 1rem 1.5rem;
+    border-left: 6px solid var(--citec-gold);
+    background: rgba(112, 48, 160, 0.05);
+    border-radius: 0 10px 10px 0;
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    h1 + p {
+      margin-top: 0.35rem;
+      font-weight: 600;
+      color: var(--citec-magenta);
+    }
+  }
+}
+
+html.dark .slidev-layout.quote .citec-quote-content {
+  background: rgba(184, 124, 232, 0.1);
 
   h1 + p {
-    @apply mt-2;
+    color: var(--citec-gold);
   }
 }
 
-.slidev-layout.section {
-  h1 {
-    @apply text-6xl font-500 leading-20;
+.slidev-layout.end {
+  padding: 5rem 4rem 3.25rem;
+  display: grid;
+  place-content: center;
+  text-align: center;
+
+  .citec-end-content {
+    position: relative;
+    z-index: 2;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 2.5rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--citec-navy);
   }
 }
 
+html.dark .slidev-layout.end .citec-end-content {
+  color: #f8fafc;
+}
