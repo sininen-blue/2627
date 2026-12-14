@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#31296f"/>
+      <stop offset="55%" stop-color="#7030a0"/>
+      <stop offset="100%" stop-color="#1e1335"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#271b42"/>
+      <stop offset="100%" stop-color="#160f29"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffc000"/>
+      <stop offset="100%" stop-color="#f3e831"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="900" fill="url(#bg)"/>
+
+  <!-- Decorative background grid & geometry -->
+  <g stroke="rgba(255,255,255,0.06)" stroke-width="2">
+    <line x1="0" y1="150" x2="800" y2="150"/>
+    <line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="450" x2="800" y2="450"/>
+    <line x1="0" y1="600" x2="800" y2="600"/>
+    <line x1="0" y1="750" x2="800" y2="750"/>
+    <line x1="160" y1="0" x2="160" y2="900"/>
+    <line x1="320" y1="0" x2="320" y2="900"/>
+    <line x1="480" y1="0" x2="480" y2="900"/>
+    <line x1="640" y1="0" x2="640" y2="900"/>
+  </g>
+
+  <polygon points="620,0 800,0 800,260" fill="rgba(255,192,0,0.14)"/>
+  <polygon points="0,680 0,900 260,900" fill="rgba(167,53,147,0.22)"/>
+
+  <!-- Top Module Node -->
+  <g transform="translate(120, 90)">
+    <rect width="560" height="165" rx="18" fill="url(#card)" stroke="#ffc000" stroke-width="3"/>
+    <rect width="560" height="44" rx="18" fill="#ffc000"/>
+    <text x="280" y="29" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="18" fill="#1e1335">MAIN APPLICATION MODULE (main.py)</text>
+    <text x="36" y="84" font-family="monospace" font-size="18" fill="#eabfff">from</text>
+    <text x="92" y="84" font-family="monospace" font-size="18" fill="#ffffff">models</text>
+    <text x="172" y="84" font-family="monospace" font-size="18" fill="#eabfff">import</text>
+    <text x="250" y="84" font-family="monospace" font-size="18" fill="#ffc000">Student, Course</text>
+    <text x="36" y="118" font-family="monospace" font-size="17" fill="#a8a2c0"># Orchestrates input, logic, and output</text>
+    <text x="36" y="144" font-family="monospace" font-size="17" fill="#7dd3fc">run_enrollment_pipeline()</text>
+  </g>
+
+  <!-- Connector arrows -->
+  <g stroke="url(#accent)" stroke-width="4" fill="none">
+    <path d="M 270 255 L 270 355"/>
+    <path d="M 530 255 L 530 355"/>
+    <path d="M 270 535 L 400 635"/>
+    <path d="M 530 535 L 400 635"/>
+  </g>
+  <polygon points="270,365 260,348 280,348" fill="#ffc000"/>
+  <polygon points="530,365 520,348 540,348" fill="#ffc000"/>
+  <polygon points="400,645 388,628 412,628" fill="#ffc000"/>
+
+  <!-- Left Submodule -->
+  <g transform="translate(75, 365)">
+    <rect width="300" height="170" rx="16" fill="url(#card)" stroke="#bd5aa1" stroke-width="2.5"/>
+    <rect x="20" y="20" width="140" height="28" rx="14" fill="#a73593"/>
+    <text x="90" y="39" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="13" fill="#ffffff">DATA LAYER</text>
+    <text x="24" y="78" font-family="Montserrat, sans-serif" font-weight="700" font-size="20" fill="#ffffff">models.py</text>
+    <text x="24" y="108" font-family="monospace" font-size="15" fill="#ddd6fe">class Student:</text>
+    <text x="24" y="132" font-family="monospace" font-size="15" fill="#a8a2c0">  id: str</text>
+    <text x="24" y="154" font-family="monospace" font-size="15" fill="#a8a2c0">  grades: list[float]</text>
+  </g>
+
+  <!-- Right Submodule -->
+  <g transform="translate(425, 365)">
+    <rect width="300" height="170" rx="16" fill="url(#card)" stroke="#7a97eb" stroke-width="2.5"/>
+    <rect x="20" y="20" width="150" height="28" rx="14" fill="#31296f"/>
+    <text x="95" y="39" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="13" fill="#eabfff">SERVICE LAYER</text>
+    <text x="24" y="78" font-family="Montserrat, sans-serif" font-weight="700" font-size="20" fill="#ffffff">analytics.py</text>
+    <text x="24" y="108" font-family="monospace" font-size="15" fill="#7dd3fc">def compute_gwa():</text>
+    <text x="24" y="132" font-family="monospace" font-size="15" fill="#a8a2c0">  validate_scores()</text>
+    <text x="24" y="154" font-family="monospace" font-size="15" fill="#a8a2c0">  return weighted_avg</text>
+  </g>
+
+  <!-- Bottom Output / Testing Node -->
+  <g transform="translate(140, 645)">
+    <rect width="520" height="155" rx="18" fill="url(#card)" stroke="#ffc000" stroke-width="2.5"/>
+    <circle cx="68" cy="78" r="34" fill="rgba(255,192,0,0.18)" stroke="#ffc000" stroke-width="2.5"/>
+    <path d="M 53 78 L 64 89 L 85 66" stroke="#ffc000" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="124" y="62" font-family="Montserrat, sans-serif" font-weight="800" font-size="21" fill="#ffffff">VERIFIED &amp; TESTABLE ARCHITECTURE</text>
+    <text x="124" y="94" font-family="Poppins, sans-serif" font-size="16" fill="#ddd6fe">Isolated functions, clear type contracts,</text>
+    <text x="124" y="120" font-family="Poppins, sans-serif" font-size="16" fill="#ffc000">and reproducible unit test suites</text>
+  </g>
+</svg>
